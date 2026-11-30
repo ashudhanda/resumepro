@@ -1,6 +1,7 @@
 // EmailJS loads from a CDN; if that request fails the global is missing
 // and the whole builder must still work, so only init when it exists.
-if (typeof emailjs !== "undefined") {
+// A partial load (global present, methods missing) must not throw either.
+if (typeof emailjs !== "undefined" && typeof emailjs.init === "function") {
 emailjs.init("lnX5w0H-myhX7si_r");
 }
 
@@ -238,7 +239,7 @@ if(first) first.focus();
 return;
 }
 
-if(typeof emailjs==="undefined"){
+if(typeof emailjs==="undefined"||typeof emailjs.send!=="function"){
 alert("Email service is unavailable right now. Please try again later.");
 return;
 }
