@@ -62,6 +62,10 @@ updateResume();
 
 function updateResume(){
 
+// A renamed or missing id must not throw on every keystroke and kill
+// the whole live preview — bail out quietly instead.
+if(Object.values(fields).some(el=>!el)||Object.values(preview).some(el=>!el)) return;
+
 const name=fields.name.value;
 const role=fields.role.value;
 const email=fields.email.value;
