@@ -146,6 +146,13 @@ button:hover{
 background:#15803d;
 }
 
+/* The contact button is disabled while a message sends — show that
+state instead of leaving it looking clickable. */
+button:disabled{
+opacity:0.6;
+cursor:not-allowed;
+}
+
 /* Visible keyboard focus for links, buttons and fields. Mouse users see
 no change — :focus-visible only matches keyboard focus. */
 a:focus-visible,
