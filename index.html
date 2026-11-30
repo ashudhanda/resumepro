@@ -65,7 +65,11 @@
 <span class="error" aria-live="polite" id="err-email">Valid email is required</span>
 
 <label for="phone">Phone</label>
-<input type="tel" id="phone" aria-describedby="err-phone" placeholder="Enter 10 digit phone" maxlength="10" pattern="[0-9]{10}" title="Enter a 10 digit phone number" autocomplete="tel" inputmode="numeric">
+<!-- No maxlength here on purpose: the browser truncates a paste to
+maxlength before the input handler runs, so "+91 98765 43210" would
+arrive as 7 digits and the sanitizer could never recover the real
+number. script.js already slices the cleaned value to 10 digits. -->
+<input type="tel" id="phone" aria-describedby="err-phone" placeholder="Enter 10 digit phone" pattern="[0-9]{10}" title="Enter a 10 digit phone number" autocomplete="tel" inputmode="numeric">
 <span class="error" aria-live="polite" id="err-phone">Enter valid 10 digit phone number</span>
 
 <label for="location">Location</label>
