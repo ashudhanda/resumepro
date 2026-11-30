@@ -193,15 +193,15 @@ document.getElementById("download-btn").addEventListener("click",function(){
 firstInvalidField=null;
 let valid=true;
 
-const name=document.getElementById("name").value.trim();
-const role=document.getElementById("role").value.trim();
-const email=document.getElementById("email").value.trim();
-const phone=document.getElementById("phone").value.trim();
-const location=document.getElementById("location").value.trim();
-const about=document.getElementById("aboutme").value.trim();
-const edu=document.getElementById("edu").value.trim();
-const exp=document.getElementById("exp").value.trim();
-const skills=document.getElementById("skills").value.trim();
+const name=fields.name.value.trim();
+const role=fields.role.value.trim();
+const email=fields.email.value.trim();
+const phone=fields.phone.value.trim();
+const location=fields.location.value.trim();
+const about=fields.about.value.trim();
+const edu=fields.edu.value.trim();
+const exp=fields.exp.value.trim();
+const skills=fields.skills.value.trim();
 
 valid=validateField(name!=="","err-name","name")&&valid;
 valid=validateField(role!=="","err-role","role")&&valid;
