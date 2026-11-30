@@ -286,7 +286,9 @@ padding:0;
 margin:0;
 }
 
-h2{
+/* Only the "Resume Builder" section heading: the preview name is an
+h2 too, and hiding every h2 left the printed resume nameless. */
+.builder > h2{
 display:none;
 }
 
