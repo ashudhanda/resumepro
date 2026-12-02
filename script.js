@@ -280,3 +280,35 @@ btn.disabled=false;
 });
 });
 }
+
+// Nav scroll-spy: mark the link for the section currently in view so
+// keyboard and screen-reader users always know where they are.
+// The sticky navbar is ~92px tall, so the middle band of the viewport
+// decides the current section instead of the raw viewport top.
+(function initScrollSpy(){
+const links=Array.from(document.querySelectorAll(".nav-links a"));
+if(!links.length) return;
+const bySection=new Map();
+links.forEach(link=>{
+const href=link.getAttribute("href");
+if(!href||!href.startsWith("#")) return;
+const section=document.getElementById(href.slice(1));
+if(section) bySection.set(section,link);
+});
+if(!bySection.size) return;
+function setCurrent(link){
+links.forEach(l=>l.removeAttribute("aria-current"));
+if(link) link.setAttribute("aria-current","location");
+}
+// No observer (very old browsers): leave the links unmarked rather
+// than guessing the current section from scroll position.
+if(typeof IntersectionObserver==="undefined") return;
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting) setCurrent(bySection.get(entry.target));
+});
+},{rootMargin:"-40% 0px -55% 0px"});
+bySection.forEach((link,section)=>observer.observe(section));
+// Mark the first section until the observer fires.
+setCurrent(bySection.values().next().value);
+})();
