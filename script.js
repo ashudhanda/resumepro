@@ -188,7 +188,11 @@ if(button) button.click();
 submitOnEnter(".form-box","download-btn");
 submitOnEnter(".contact","contact-btn");
 
-document.getElementById("download-btn").addEventListener("click",function(){
+// A missing button id must not throw at load and kill the contact
+// handler registered below it — register only when the node exists.
+const downloadBtn=document.getElementById("download-btn");
+if(downloadBtn){
+downloadBtn.addEventListener("click",function(){
 
 firstInvalidField=null;
 let valid=true;
@@ -221,9 +225,12 @@ const first=document.getElementById(firstInvalidField);
 if(first) first.focus();
 }
 });
+}
 
-document.getElementById("contact-btn").addEventListener("click",function(){
-const btn=document.getElementById("contact-btn");
+const contactBtn=document.getElementById("contact-btn");
+if(contactBtn){
+contactBtn.addEventListener("click",function(){
+const btn=contactBtn;
 if(btn.disabled) return;
 
 firstInvalidField=null;
@@ -263,3 +270,4 @@ alert("Failed to send. Please try again.");
 btn.disabled=false;
 });
 });
+}
