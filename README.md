@@ -13,6 +13,7 @@ Create professional resumes easily — build modern resumes in minutes with **li
 - **Print-ready** — the print stylesheet hides the nav, form, contact and about sections and formats just the resume for A4 (15mm margins); the resume name stays visible in print
 - **Contact form** — powered by EmailJS; the Send button shows a disabled state while a message is sending, and the form still works with a clear message if the EmailJS CDN fails to load
 - **Keyboard friendly** — press Enter in any field to submit the builder or the contact section (Enter inside a text area still adds a new line)
+- **Social preview** — `og-image.png` (1200×630) is used for Open Graph / Twitter link cards
 
 ## ✅ Validation rules
 
@@ -33,6 +34,8 @@ Errors appear under the field, the field gets a red border, and focus moves to t
 - **Reduced motion** — smooth scrolling is disabled when the OS asks for it
 - **Single h1** — the page has one top-level heading; the resume preview name is an h2
 - **No-JS notice** — a `<noscript>` message explains the builder needs JavaScript
+- **Scroll-spy** — the nav link for the section in view is marked with `aria-current="location"` (and styled as the current page)
+- **Missing-node safe** — if a button or field id is renamed or removed, the script skips that handler instead of throwing and killing the rest of the page
 
 ## 📁 Project structure
 
@@ -40,6 +43,8 @@ Errors appear under the field, the field gets a red border, and focus moves to t
 - `style.css` — all styling, including the A4 print stylesheet
 - `script.js` — live preview, validation, phone cleanup, PDF via print, EmailJS contact form
 - `favicon.svg` — site icon
+- `og-image.png` — 1200×630 social preview image
+- `teacher.png` — mentor photo, sized to 440px (displayed at 220px)
 - `ashu.png`, `shinu.png`, `teacher.png` — team and mentor photos
 
 ## 🛠 Tech Stack
