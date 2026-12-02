@@ -46,6 +46,15 @@ transition:0.3s;
 color:#16a34a;
 }
 
+/* Scroll-spy marks the link for the section in view — same green as
+the hover state, plus an underline so the current page is clear
+without relying on colour alone. */
+.nav-links a[aria-current="location"]{
+color:#16a34a;
+text-decoration:underline;
+text-underline-offset:4px;
+}
+
 .home{
 /* min-height (not height) so the heading and button are never clipped
 on short screens, and svh so mobile browser chrome doesn't hide content. */
