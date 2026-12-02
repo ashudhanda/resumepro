@@ -194,6 +194,10 @@ const downloadBtn=document.getElementById("download-btn");
 if(downloadBtn){
 downloadBtn.addEventListener("click",function(){
 
+// A renamed or missing builder field must not throw on click —
+// updateResume already bails out quietly in the same situation.
+if(Object.values(fields).some(el=>!el)) return;
+
 firstInvalidField=null;
 let valid=true;
 
@@ -236,9 +240,14 @@ if(btn.disabled) return;
 firstInvalidField=null;
 let valid=true;
 
-const name=document.getElementById("c-name").value.trim();
-const email=document.getElementById("c-email").value.trim();
-const message=document.getElementById("c-message").value.trim();
+const nameEl=document.getElementById("c-name");
+const emailEl=document.getElementById("c-email");
+const messageEl=document.getElementById("c-message");
+// A renamed or missing contact field must not throw on click.
+if(!nameEl||!emailEl||!messageEl) return;
+const name=nameEl.value.trim();
+const email=emailEl.value.trim();
+const message=messageEl.value.trim();
 
 valid=validateField(name!=="","err-c-name","c-name")&&valid;
 valid=validateField(isValidEmail(email),"err-c-email","c-email")&&valid;
@@ -261,9 +270,9 @@ email: email,
 message: message,
 }).then(function(){
 alert("Message sent successfully!");
-document.getElementById("c-name").value="";
-document.getElementById("c-email").value="";
-document.getElementById("c-message").value="";
+nameEl.value="";
+emailEl.value="";
+messageEl.value="";
 }).catch(function(){
 alert("Failed to send. Please try again.");
 }).finally(function(){
