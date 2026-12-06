@@ -11,9 +11,13 @@ Create professional resumes easily — build modern resumes in minutes with **li
 - **Validation** — inline error messages for required fields (valid email, 10-digit phone, etc.)
 - **Download as PDF** — export your finished resume (opens the browser print dialog, so choose "Save as PDF" as the destination)
 - **Print-ready** — the print stylesheet hides the nav, form, contact and about sections and formats just the resume for A4 (15mm margins); the resume name stays visible in print
-- **Contact form** — powered by EmailJS; the Send button shows a disabled state while a message is sending, and the form still works with a clear message if the EmailJS CDN fails to load
+- **Contact form** — powered by EmailJS; the Send button shows a disabled state while a message is sending, and the form still works with a clear message if the EmailJS CDN fails to load. A send that stalls is cut off after 15 seconds so the button never stays disabled forever
+- **Field length caps** — every field has a maximum length (name/role 100, email 254, about me 1000, education 500, experience 2000, skills 500, message 2000) so long input can't break the preview or the printed PDF; the phone field is the exception — it has no cap on purpose, because the browser would truncate a paste before the script can strip a "+91" or trunk-zero prefix
 - **Keyboard friendly** — press Enter in any field to submit the builder or the contact section (Enter inside a text area still adds a new line)
 - **Social preview** — `og-image.png` (1200×630) is used for Open Graph / Twitter link cards
+- **Search engines** — `robots.txt` and `sitemap.xml` are published for the single-page site
+- **Below-fold images** — the mentor and team photos and social icons load lazily (`loading="lazy"`) so they don't block first paint
+- **Long text wraps** — a pasted email, URL or unbroken skill wraps inside the preview instead of overflowing it
 
 ## ✅ Validation rules
 
@@ -45,7 +49,8 @@ Errors appear under the field, the field gets a red border, and focus moves to t
 - `favicon.svg` — site icon
 - `og-image.png` — 1200×630 social preview image
 - `teacher.png` — mentor photo, sized to 440px (displayed at 220px)
-- `ashu.png`, `shinu.png`, `teacher.png` — team and mentor photos
+- `ashu.png`, `shinu.png` — team photos
+- `robots.txt`, `sitemap.xml` — search-engine files for the single-page site
 
 ## 🛠 Tech Stack
 
