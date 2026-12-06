@@ -199,6 +199,15 @@ font-size:17px;
 line-height:1.8;
 }
 
+/* A pasted email, URL or unbroken skill is one long word — let it wrap
+instead of overflowing the preview box. */
+.preview-box h2,
+.preview-box h3,
+.preview-box p,
+.skill-tag{
+overflow-wrap:break-word;
+}
+
 .skill-tag{
 font-size:16px;
 display:inline-block;
