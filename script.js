@@ -264,11 +264,20 @@ alert("Email service is unavailable right now. Please try again later.");
 return;
 }
 btn.disabled=true;
+// EmailJS has no built-in timeout: a stalled request would leave the
+// button disabled forever, so race the send against a 15s timer and
+// let the normal failure path re-enable it.
+const sendWithTimeout=Promise.race([
 emailjs.send("service_c51g08v","template_7s6ei6a",{
 name: name,
 email: email,
 message: message,
-}).then(function(){
+}),
+new Promise(function(_,reject){
+setTimeout(function(){reject(new Error("EmailJS send timed out"));},15000);
+})
+]);
+sendWithTimeout.then(function(){
 alert("Message sent successfully!");
 nameEl.value="";
 emailEl.value="";
