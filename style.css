@@ -272,7 +272,10 @@ flex-direction:column;
 }
 
 .about-image img{
+/* Height too: the base rule is 220x220, so a width-only override
+would stretch the round photo into a 250x220 ellipse. */
 width:250px;
+height:250px;
 }
 
 .team-box{
