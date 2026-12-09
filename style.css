@@ -233,6 +233,14 @@ margin-bottom:4px;
 border:1px solid red !important;
 }
 
+/* Contact-form status line: empty until a send finishes, so reserve
+its height and avoid the page jumping when the message appears. */
+.contact-status{
+margin-top:12px;
+font-size:15px;
+min-height:1.2em;
+}
+
 footer{
 background:#111;
 color:white;
