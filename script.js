@@ -147,6 +147,14 @@ if(!el) return;
 el.classList.remove("input-error");
 }
 
+// Contact-form status is shown inline under the button instead of
+// alert(): a popup steals focus and its text disappears, while an
+// aria-live region is announced and stays readable.
+function setContactStatus(message){
+const el=document.getElementById("contact-status");
+if(el) el.textContent=message;
+}
+
 function isValidEmail(value){
 // The pattern alone accepts "a..b@c.com", ".a@b.com" and "a@b.com.",
 // so reject stray dots explicitly before testing the shape.
@@ -260,10 +268,11 @@ return;
 }
 
 if(typeof emailjs==="undefined"||typeof emailjs.send!=="function"){
-alert("Email service is unavailable right now. Please try again later.");
+setContactStatus("Email service is unavailable right now. Please try again later.");
 return;
 }
 btn.disabled=true;
+setContactStatus("");
 // EmailJS has no built-in timeout: a stalled request would leave the
 // button disabled forever, so race the send against a 15s timer and
 // let the normal failure path re-enable it.
@@ -278,12 +287,12 @@ setTimeout(function(){reject(new Error("EmailJS send timed out"));},15000);
 })
 ]);
 sendWithTimeout.then(function(){
-alert("Message sent successfully!");
+setContactStatus("Message sent successfully!");
 nameEl.value="";
 emailEl.value="";
 messageEl.value="";
 }).catch(function(){
-alert("Failed to send. Please try again.");
+setContactStatus("Failed to send. Please try again.");
 }).finally(function(){
 btn.disabled=false;
 });
