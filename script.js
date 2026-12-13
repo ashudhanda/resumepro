@@ -141,12 +141,16 @@ function markRed(id){
 const el=document.getElementById(id);
 if(!el) return;
 el.classList.add("input-error");
+// The red border is colour-only; aria-invalid is what tells a screen
+// reader the field itself failed, not just that an error text exists.
+el.setAttribute("aria-invalid","true");
 }
 
 function markNormal(id){
 const el=document.getElementById(id);
 if(!el) return;
 el.classList.remove("input-error");
+el.removeAttribute("aria-invalid");
 }
 
 // Contact-form status is shown inline under the button instead of
