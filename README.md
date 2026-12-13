@@ -7,13 +7,13 @@ Create professional resumes easily — build modern resumes in minutes with **li
 ## ✨ Features
 
 - **Resume Builder form** — name, job role, email, phone, location, about me, education, experience, skills
-- **Live preview** — the resume updates on the right side as you type
+- **Live preview** — the resume updates on the right side as you type; values are trimmed like validation does (a field with only spaces shows the placeholder), and line breaks typed into About Me / Experience are kept in the preview and the printed PDF
 - **Validation** — inline error messages for required fields (valid email, 10-digit phone, etc.)
-- **Download as PDF** — export your finished resume (opens the browser print dialog, so choose "Save as PDF" as the destination)
+- **Download as PDF** — export your finished resume (opens the browser print dialog, so choose "Save as PDF" as the destination); the document title is set to "<Your Name> — Resume" for the print, so the saved PDF is named after you instead of the site, and restored afterwards
 - **Print-ready** — the print stylesheet hides the nav, form, contact and about sections and formats just the resume for A4 (15mm margins); the resume name stays visible in print
 - **Contact form** — powered by EmailJS; the Send button shows a disabled state while a message is sending, the send result appears as an inline status message under the button (announced to screen readers) instead of a popup, and the form still works with a clear message if the EmailJS CDN fails to load. A send that stalls is cut off after 15 seconds so the button never stays disabled forever
 - **Field length caps** — every field has a maximum length (name/role 100, email 254, about me 1000, education 500, experience 2000, skills 500, message 2000) so long input can't break the preview or the printed PDF; the phone field is the exception — it has no cap on purpose, because the browser would truncate a paste before the script can strip a "+91" or trunk-zero prefix
-- **Keyboard friendly** — press Enter in any field to submit the builder or the contact section (Enter inside a text area still adds a new line)
+- **Keyboard friendly** — press Enter in any field to submit the builder or the contact section (Enter inside a text area still adds a new line; Ctrl/Cmd/Alt+Enter and Enter confirming an IME composition do not submit)
 - **Social preview** — `og-image.png` (1200×630) is used for Open Graph / Twitter link cards
 - **Search engines** — `robots.txt` and `sitemap.xml` are published for the single-page site
 - **Below-fold images** — the mentor and team photos and social icons load lazily (`loading="lazy"`) so they don't block first paint
@@ -25,17 +25,17 @@ Every field in the builder is required. On Download PDF the form checks:
 
 - **Name, role, location, about me, education, experience, skills** — must not be empty
 - **Email** — must look like `name@example.com` (a domain with at least a 2-character ending)
-- **Phone** — exactly 10 digits; the field only accepts digits, so pasted text is cleaned up automatically (pasting "+91 98765 43210" or "09876543210" keeps just the 10-digit number)
+- **Phone** — exactly 10 digits; the field only accepts digits, so pasted text is cleaned up automatically (pasting "+91 98765 43210", "0091 98765 43210" or "09876543210" keeps just the 10-digit number)
 - **Skills** — comma-separated; the same skill typed twice (even with different capitalisation) shows up once in the preview; a field with only commas counts as empty
 
-Errors appear under the field, the field gets a red border, and focus moves to the first field that failed. The contact form checks name, a valid email, and a non-empty message the same way.
+Errors appear under the field, the field gets a red border and `aria-invalid="true"` (removed once it passes), and focus moves to the first field that failed. The contact form checks name, a valid email, and a non-empty message the same way.
 
 ## ♿ Accessibility
 
 - **Skip link** — keyboard users can jump straight to the resume builder
 - **Live error messages** — validation errors are announced via `aria-live="polite"`, and focus moves to the first field that failed
 - **Visible focus** — links, buttons and fields get a clear outline on keyboard focus (`:focus-visible`)
-- **Reduced motion** — smooth scrolling is disabled when the OS asks for it
+- **Reduced motion** — smooth scrolling, transitions/animations and the social-icon zoom are disabled when the OS asks for it
 - **Single h1** — the page has one top-level heading; the resume preview name is an h2
 - **No-JS notice** — a `<noscript>` message explains the builder needs JavaScript
 - **Scroll-spy** — the nav link for the section in view is marked with `aria-current="location"` (and styled as the current page)
