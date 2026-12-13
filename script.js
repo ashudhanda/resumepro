@@ -193,6 +193,10 @@ const container=document.querySelector(containerSelector);
 if(!container) return;
 container.addEventListener("keydown",function(e){
 if(e.key!=="Enter") return;
+// Enter that confirms an IME composition (e.g. Hindi input) or a
+// modified Enter (Ctrl/Cmd/Alt) is not a submit request.
+if(e.isComposing||e.keyCode===229) return;
+if(e.ctrlKey||e.metaKey||e.altKey) return;
 if(e.target.tagName==="TEXTAREA") return;
 e.preventDefault();
 const button=document.getElementById(buttonId);
