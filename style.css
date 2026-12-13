@@ -197,6 +197,9 @@ font-size:20px;
 .preview-box p{
 font-size:17px;
 line-height:1.8;
+/* Keep the line breaks typed into About Me / Experience instead of
+collapsing a multi-line entry into one paragraph in preview + print. */
+white-space:pre-line;
 }
 
 /* A pasted email, URL or unbroken skill is one long word — let it wrap
