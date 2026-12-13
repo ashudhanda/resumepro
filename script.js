@@ -66,15 +66,17 @@ function updateResume(){
 // the whole live preview — bail out quietly instead.
 if(Object.values(fields).some(el=>!el)||Object.values(preview).some(el=>!el)) return;
 
-const name=fields.name.value;
-const role=fields.role.value;
-const email=fields.email.value;
-const phone=fields.phone.value;
-const location=fields.location.value;
-const about=fields.about.value;
-const edu=fields.edu.value;
-const exp=fields.exp.value;
-const skills=fields.skills.value;
+// Trim like validation does: a field holding only spaces must show
+// the placeholder, not blank space, in the preview and printed PDF.
+const name=fields.name.value.trim();
+const role=fields.role.value.trim();
+const email=fields.email.value.trim();
+const phone=fields.phone.value.trim();
+const location=fields.location.value.trim();
+const about=fields.about.value.trim();
+const edu=fields.edu.value.trim();
+const exp=fields.exp.value.trim();
+const skills=fields.skills.value.trim();
 
 preview.name.textContent=name || "Your Name";
 preview.role.textContent=role || "Your Role";
