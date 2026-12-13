@@ -243,6 +243,15 @@ const hasSkill=skills.split(",").some(skill=>skill.trim()!=="");
 valid=validateField(hasSkill,"err-skills","skills")&&valid;
 
 if(valid){
+// Browsers name the saved PDF after the document title, so title it
+// after the person instead of saving every resume as "ResumePro".
+// Strip characters that are illegal in file names, and restore the
+// page title once printing finishes (or is cancelled).
+const fileTitle=name.replace(/[\\/:*?"<>|]/g,"").trim();
+document.title=(fileTitle||"Resume")+" \u2014 Resume";
+window.addEventListener("afterprint",function(){
+document.title="ResumePro \u2014 Free Resume Builder";
+},{once:true});
 window.print();
 }else{
 const first=document.getElementById(firstInvalidField);
