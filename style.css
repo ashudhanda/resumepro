@@ -463,6 +463,15 @@ top:12px;
 *{
 scroll-behavior:auto;
 }
+/* Smooth scrolling is not the only motion: nav/social/skip-link
+transitions and the social-icon zoom must stop too. */
+*,*::before,*::after{
+transition:none !important;
+animation:none !important;
+}
+.social-links a img:hover{
+transform:none;
+}
 }
 
 .social-links.centered{
