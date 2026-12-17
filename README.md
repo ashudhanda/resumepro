@@ -28,7 +28,7 @@ Every field in the builder is required. On Download PDF the form checks:
 - **Phone** — exactly 10 digits; the field only accepts digits, so pasted text is cleaned up automatically (pasting "+91 98765 43210", "0091 98765 43210" or "09876543210" keeps just the 10-digit number)
 - **Skills** — comma-separated; the same skill typed twice (even with different capitalisation) shows up once in the preview; a field with only commas counts as empty
 
-Errors appear under the field, the field gets a red border and `aria-invalid="true"` (removed once it passes), and focus moves to the first field that failed. The contact form checks name, a valid email, and a non-empty message the same way.
+Errors appear under the field, the field gets a red border and `aria-invalid="true"` (removed once it passes), and focus moves to the first field that failed. As you edit a flagged field, its error clears the moment the new value passes — you do not have to submit again to see it go, and fields are never flagged before the first submit attempt. The contact form checks name, a valid email, and a non-empty message the same way.
 
 ## ♿ Accessibility
 
@@ -62,8 +62,11 @@ Errors appear under the field, the field gets a red border and `aria-invalid="tr
 ```bash
 git clone https://github.com/ashudhanda/resumepro.git
 cd resumepro
-# open index.html in your browser
+python3 -m http.server 8000
+# then open http://localhost:8000 in your browser
 ```
+
+Opening `index.html` directly also works for the builder, but serving the directory is the reliable way to test everything. The contact form needs an internet connection either way, because EmailJS loads from a CDN.
 
 ## 👥 Team
 
