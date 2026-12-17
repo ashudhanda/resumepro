@@ -190,6 +190,36 @@ markNormal(inputId);
 return true;
 }
 
+// Errors otherwise only clear on the next submit, so a field the user
+// has just fixed keeps its red border and error text while they type.
+// Re-check a field as it is edited — but only while it is marked
+// invalid, so nothing is flagged before the first submit attempt and
+// the error stays visible until the value actually passes.
+const fieldChecks={
+name:["err-name",v=>v.trim()!==""],
+role:["err-role",v=>v.trim()!==""],
+email:["err-email",v=>isValidEmail(v.trim())],
+phone:["err-phone",v=>/^\d{10}$/.test(v.trim())],
+location:["err-location",v=>v.trim()!==""],
+aboutme:["err-aboutme",v=>v.trim()!==""],
+edu:["err-edu",v=>v.trim()!==""],
+exp:["err-exp",v=>v.trim()!==""],
+skills:["err-skills",v=>v.split(",").some(skill=>skill.trim()!=="")],
+"c-name":["err-c-name",v=>v.trim()!==""],
+"c-email":["err-c-email",v=>isValidEmail(v.trim())],
+"c-message":["err-c-msg",v=>v.trim()!==""]
+};
+Object.entries(fieldChecks).forEach(([inputId,[errorId,check]])=>{
+const el=document.getElementById(inputId);
+if(!el) return;
+el.addEventListener("input",function(){
+if(el.getAttribute("aria-invalid")==="true"&&check(el.value)){
+hideError(errorId);
+markNormal(inputId);
+}
+});
+});
+
 // The builder and contact sections have no <form>, so Enter in a field
 // would do nothing. Treat Enter as a click on the section's button,
 // except inside a textarea where Enter must insert a newline.
