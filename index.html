@@ -65,11 +65,11 @@
 <span class="error" aria-live="polite" id="err-name">Name is required</span>
 
 <label for="role">Job Role</label>
-<input type="text" id="role" aria-describedby="err-role" placeholder="Enter job role" maxlength="100" required>
+<input type="text" id="role" aria-describedby="err-role" placeholder="Enter job role" autocomplete="organization-title" maxlength="100" required>
 <span class="error" aria-live="polite" id="err-role">Job role is required</span>
 
 <label for="email">Email</label>
-<input type="email" id="email" aria-describedby="err-email" placeholder="Enter email" autocomplete="email" maxlength="254" required>
+<input type="email" id="email" aria-describedby="err-email" placeholder="Enter email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="254" required>
 <span class="error" aria-live="polite" id="err-email">Valid email is required</span>
 
 <label for="phone">Phone</label>
@@ -97,7 +97,7 @@ number. script.js already slices the cleaned value to 10 digits. -->
 <span class="error" aria-live="polite" id="err-exp">Experience is required</span>
 
 <label for="skills">Skills (comma separated)</label>
-<input type="text" id="skills" aria-describedby="err-skills" placeholder="HTML, CSS, JavaScript" maxlength="500" required>
+<input type="text" id="skills" aria-describedby="err-skills" placeholder="HTML, CSS, JavaScript" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="500" required>
 <span class="error" aria-live="polite" id="err-skills">Skills are required</span>
 
 <button id="download-btn" type="button">Download PDF</button>
@@ -136,7 +136,7 @@ number. script.js already slices the cleaned value to 10 digits. -->
 <span class="error" aria-live="polite" id="err-c-name">Name is required</span>
 
 <label for="c-email">Your Email</label>
-<input type="email" id="c-email" aria-describedby="err-c-email" placeholder="Your Email" autocomplete="email" maxlength="254" required>
+<input type="email" id="c-email" aria-describedby="err-c-email" placeholder="Your Email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="254" required>
 <span class="error" aria-live="polite" id="err-c-email">Valid email is required</span>
 
 <label for="c-message">Your Message</label>
