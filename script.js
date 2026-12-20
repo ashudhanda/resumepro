@@ -108,9 +108,11 @@ skillBox.textContent="Your skills here.";
 }
 else{
 // "HTML" and "html" are the same skill — dedupe case-insensitively
-// but keep the spelling the user typed first.
+// but keep the spelling the user typed first. Runs of inner spaces
+// are collapsed first, so "Machine  Learning" and "Machine Learning"
+// dedupe to one tag instead of showing twice.
 const seenSkills=new Set();
-const list=skills.split(",").map(skill=>skill.trim()).filter(skill=>skill!=="").filter(skill=>{
+const list=skills.split(",").map(skill=>skill.trim().replace(/\s+/g," ")).filter(skill=>skill!=="").filter(skill=>{
 const key=skill.toLowerCase();
 if(seenSkills.has(key)) return false;
 seenSkills.add(key);
@@ -130,6 +132,12 @@ skillBox.appendChild(span);
 }
 }
 }
+
+// Browsers can restore or autofill field values without firing an
+// input event (reload restore, some autofill paths), which would
+// leave the preview on its placeholders until the first keystroke —
+// sync once at load.
+updateResume();
 
 function showError(id){
 const el=document.getElementById(id);
@@ -291,6 +299,10 @@ const hasSkill=skills.split(",").some(skill=>skill.trim()!=="");
 valid=validateField(hasSkill,"err-skills","skills")&&valid;
 
 if(valid){
+// Autofill can fill fields without firing input events, so refresh
+// the preview from the values validation just checked — the printed
+// resume must match the form, not a stale preview.
+updateResume();
 // Browsers name the saved PDF after the document title, so title it
 // after the person instead of saving every resume as "ResumePro".
 // Strip characters that are illegal in file names, and restore the
