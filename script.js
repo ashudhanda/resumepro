@@ -402,6 +402,12 @@ btn.disabled=false;
 });
 }
 
+// The footer year is written as 2026 in the markup (the no-JS
+// fallback); keep it current so the copyright line never goes stale
+// in January.
+const footerYear=document.getElementById("footer-year");
+if(footerYear) footerYear.textContent=new Date().getFullYear();
+
 // Nav scroll-spy: mark the link for the section currently in view so
 // keyboard and screen-reader users always know where they are.
 // The sticky navbar is ~92px tall, so the middle band of the viewport
