@@ -357,14 +357,21 @@ setContactStatus("");
 // EmailJS has no built-in timeout: a stalled request would leave the
 // button disabled forever, so race the send against a 15s timer and
 // let the normal failure path re-enable it.
+let timer;
 const sendWithTimeout=Promise.race([
-emailjs.send("service_c51g08v","template_7s6ei6a",{
+// Promise.resolve().then(...) turns a synchronous throw inside
+// send() into a rejection the catch below handles; called directly,
+// the throw would escape the click handler with the button already
+// disabled and no status ever shown.
+Promise.resolve().then(function(){
+return emailjs.send("service_c51g08v","template_7s6ei6a",{
 name: name,
 email: email,
 message: message,
+});
 }),
 new Promise(function(_,reject){
-setTimeout(function(){reject(new Error("EmailJS send timed out"));},15000);
+timer=setTimeout(function(){reject(new Error("EmailJS send timed out"));},15000);
 })
 ]);
 sendWithTimeout.then(function(){
@@ -375,6 +382,8 @@ messageEl.value="";
 }).catch(function(){
 setContactStatus("Failed to send. Please try again.");
 }).finally(function(){
+// The send settled, so the timeout must not fire later.
+clearTimeout(timer);
 btn.disabled=false;
 });
 });
