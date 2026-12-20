@@ -131,6 +131,9 @@ padding:12px;
 margin:10px 0 4px 0;
 border:1px solid #ccc;
 border-radius:6px;
+/* iOS Safari zooms the whole page in when a focused field's text is
+under 16px; the UA default for inputs is smaller, so set it. */
+font-size:16px;
 }
 
 textarea{
@@ -170,6 +173,14 @@ input:focus-visible,
 textarea:focus-visible{
 outline:2px solid #16a34a;
 outline-offset:2px;
+}
+
+/* The hero button sits on the green gradient, where the green focus
+outline above is invisible — give it a white ring with a dark edge
+so keyboard focus stays visible there too. */
+.btn:focus-visible{
+outline:3px solid #ffffff;
+box-shadow:0 0 0 6px #14532d;
 }
 
 /* The preview name is an h2 (the page keeps a single h1), so reset the
@@ -343,6 +354,17 @@ border-radius:0;
 padding:0;
 margin:0;
 width:100%;
+}
+
+/* Keep a section heading with the text it introduces instead of
+leaving it orphaned at the bottom of a printed page, and never
+split a skill tag across pages. */
+.preview-box h4{
+break-after:avoid;
+}
+
+.skill-tag{
+break-inside:avoid;
 }
 }
 
