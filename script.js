@@ -43,14 +43,18 @@ const phoneInput=fields.phone;
 if(phoneInput){
 phoneInput.addEventListener("input",function(){
 // Pasted numbers often carry the country code ("+91 98765 43210",
-// "0091 98765 43210")
-// or a trunk zero ("09876543210"); strip that prefix before
-// keeping the 10 digits the validator expects, instead of
-// chopping the first 10 digits off the real number.
+// "0091 98765 43210") or a trunk zero ("09876543210") — sometimes
+// both ("091 98765 43210", "0091 09876543210"). Strip those prefixes
+// before keeping the 10 digits the validator expects, instead of
+// chopping the first 10 digits off the real number. The length
+// checks matter: a genuine 10-digit number may itself start with
+// "91", so the country code is only stripped when extra digits
+// prove it is a prefix.
 let digits=phoneInput.value.replace(/\D/g,"");
-if(digits.length===14&&digits.startsWith("0091")) digits=digits.slice(4);
-else if(digits.length===12&&digits.startsWith("91")) digits=digits.slice(2);
-else if(digits.length===11&&digits.startsWith("0")) digits=digits.slice(1);
+if(digits.length>10&&digits.startsWith("0091")) digits=digits.slice(4);
+if(digits.length===13&&digits.startsWith("091")) digits=digits.slice(1);
+if(digits.length===12&&digits.startsWith("91")) digits=digits.slice(2);
+if(digits.length===11&&digits.startsWith("0")) digits=digits.slice(1);
 digits=digits.slice(0,10);
 if(phoneInput.value!==digits){
 phoneInput.value=digits;
@@ -164,13 +168,24 @@ if(el) el.textContent=message;
 }
 
 function isValidEmail(value){
-// The pattern alone accepts "a..b@c.com", ".a@b.com" and "a@b.com.",
-// so reject stray dots explicitly before testing the shape. It also
-// only excludes the space character, so a pasted tab or newline would
-// slip through — reject any whitespace anywhere in the address.
+// Reject stray dots ("a..b@c.com", ".a@b.com", "a@b.com.") and any
+// whitespace anywhere — a pasted tab or newline must not slip through.
 if(/\s/.test(value)) return false;
 if(value.includes("..") || value.includes(".@") || value.includes("@.") || value.startsWith(".") || value.endsWith(".")) return false;
-return /^[^@ ]+@[^@ ]+\.[^@ ]{2,}$/.test(value);
+// RFC 5321 caps a whole address at 254 characters and the part
+// before the @ at 64; longer is undeliverable however tidy it looks.
+if(value.length>254) return false;
+const at=value.indexOf("@");
+if(at<=0||at!==value.lastIndexOf("@")) return false;
+if(at>64) return false;
+// Domain labels are letters/digits with hyphens only inside, and the
+// ending is at least two letters (or a punycode "xn--" label). The
+// old {2,} length check accepted "a@-b.com", "a@b-.com" and even an
+// emoji ending, which counts as two UTF-16 code units.
+const labels=value.slice(at+1).split(".");
+if(labels.length<2) return false;
+if(!labels.every(label=>/^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label))) return false;
+return /^(?:[A-Za-z]{2,}|xn--[A-Za-z0-9-]+)$/i.test(labels[labels.length-1]);
 }
 
 // First field that failed validation in the current submit attempt, so
