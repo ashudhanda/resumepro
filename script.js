@@ -139,15 +139,28 @@ skillBox.appendChild(span);
 // sync once at load.
 updateResume();
 
+// Error messages live in the markup, but a display:none element
+// referenced by aria-describedby still contributes its text to the
+// field's accessible description — every valid field would be
+// announced with "Name is required" forever. Park each message in a
+// data slot at load and only put text in the span while its error is
+// actually showing.
+document.querySelectorAll(".error").forEach(function(el){
+el.dataset.message=el.textContent;
+el.textContent="";
+});
+
 function showError(id){
 const el=document.getElementById(id);
 if(!el) return;
+if(el.dataset.message) el.textContent=el.dataset.message;
 el.style.display="block";
 }
 
 function hideError(id){
 const el=document.getElementById(id);
 if(!el) return;
+el.textContent="";
 el.style.display="none";
 }
 
