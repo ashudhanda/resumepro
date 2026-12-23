@@ -1,8 +1,15 @@
 // EmailJS loads from a CDN; if that request fails the global is missing
 // and the whole builder must still work, so only init when it exists.
-// A partial load (global present, methods missing) must not throw either.
+// A partial load (global present, methods missing) must not throw either,
+// and neither may init itself — an exception here would kill the whole
+// script, builder included, before a single handler is registered.
 if (typeof emailjs !== "undefined" && typeof emailjs.init === "function") {
+try {
 emailjs.init("lnX5w0H-myhX7si_r");
+} catch (e) {
+// Contact sending will report the service as unavailable; the
+// builder, preview and PDF download do not depend on EmailJS.
+}
 }
 
 // Preview nodes are written on every keystroke, so look them up
