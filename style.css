@@ -504,3 +504,17 @@ margin-top:8px;
 .mentor-title{
 margin-bottom:10px;
 }
+
+/* Windows forced-colors mode strips backgrounds, so the skill tags
+would lose their pill shape entirely and an invalid field's red
+border would be recoloured away — give both a system-colour edge
+that survives the mode. */
+@media (forced-colors: active){
+.skill-tag{
+border:1px solid ButtonText;
+}
+.input-error{
+outline:2px solid MarkText;
+outline-offset:1px;
+}
+}
