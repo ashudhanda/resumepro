@@ -206,13 +206,18 @@ if(value.length>254) return false;
 const at=value.indexOf("@");
 if(at<=0||at!==value.lastIndexOf("@")) return false;
 if(at>64) return false;
-// Domain labels are letters/digits with hyphens only inside, and the
-// ending is at least two letters (or a punycode "xn--" label). The
-// old {2,} length check accepted "a@-b.com", "a@b-.com" and even an
-// emoji ending, which counts as two UTF-16 code units.
+// The part before the @ may only hold letters, digits and the usual
+// punctuation — "a()@b.com" or "a,b@c.com" look tidy to the checks
+// above but no mail server will accept them.
+if(!/^[A-Za-z0-9!#$%&'*+\-/=?^_`{|}~.]+$/.test(value.slice(0,at))) return false;
+// Domain labels are letters/digits with hyphens only inside, at most
+// 63 characters each (the DNS label limit), and the ending is at
+// least two letters (or a punycode "xn--" label). The old {2,}
+// length check accepted "a@-b.com", "a@b-.com" and even an emoji
+// ending, which counts as two UTF-16 code units.
 const labels=value.slice(at+1).split(".");
 if(labels.length<2) return false;
-if(!labels.every(label=>/^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label))) return false;
+if(!labels.every(label=>label.length<=63&&/^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label))) return false;
 return /^(?:[A-Za-z]{2,}|xn--[A-Za-z0-9-]+)$/i.test(labels[labels.length-1]);
 }
 
