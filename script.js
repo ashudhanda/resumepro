@@ -49,6 +49,12 @@ input.addEventListener("input",updateResume);
 const phoneInput=fields.phone;
 if(phoneInput){
 phoneInput.addEventListener("input",function(){
+// Rewriting the value below would throw the caret to the end of the
+// field, so remember how many digits sit before it and put it back
+// after the same digit once the value is cleaned — editing a digit
+// in the middle of the number must not teleport the caret.
+const caret=phoneInput.selectionStart;
+const digitsBeforeCaret=caret==null?null:phoneInput.value.slice(0,caret).replace(/\D/g,"").length;
 // Pasted numbers often carry the country code ("+91 98765 43210",
 // "0091 98765 43210") or a trunk zero ("09876543210") — sometimes
 // both ("091 98765 43210", "0091 09876543210"). Strip those prefixes
@@ -65,6 +71,10 @@ if(digits.length===11&&digits.startsWith("0")) digits=digits.slice(1);
 digits=digits.slice(0,10);
 if(phoneInput.value!==digits){
 phoneInput.value=digits;
+if(digitsBeforeCaret!=null){
+const pos=Math.min(digitsBeforeCaret,digits.length);
+try{phoneInput.setSelectionRange(pos,pos);}catch(e){}
+}
 // updateResume already ran for this keystroke with the raw pasted
 // value, so refresh the preview with the cleaned number instead of
 // leaving the stale text there until the next keystroke.
