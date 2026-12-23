@@ -205,6 +205,18 @@ const el=document.getElementById("contact-status");
 if(el) el.textContent=message;
 }
 
+// A "Message sent successfully!" (or failure) line left over from the
+// last send reads as if it describes the message now being typed —
+// clear it as soon as any contact field is edited again.
+["c-name","c-email","c-message"].forEach(function(id){
+const el=document.getElementById(id);
+if(!el) return;
+el.addEventListener("input",function(){
+const status=document.getElementById("contact-status");
+if(status&&status.textContent!=="") status.textContent="";
+});
+});
+
 function isValidEmail(value){
 // Reject stray dots ("a..b@c.com", ".a@b.com", "a@b.com.") and any
 // whitespace anywhere — a pasted tab or newline must not slip through.
