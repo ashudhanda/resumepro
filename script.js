@@ -411,9 +411,12 @@ timer=setTimeout(function(){reject(new Error("EmailJS send timed out"));},15000)
 ]);
 sendWithTimeout.then(function(){
 setContactStatus("Message sent successfully!");
-nameEl.value="";
-emailEl.value="";
-messageEl.value="";
+// Only clear fields that still hold what was sent — anything typed
+// while the send was in flight is a new message, not part of the
+// one that just went out, and must not be wiped.
+if(nameEl.value.trim()===name) nameEl.value="";
+if(emailEl.value.trim()===email) emailEl.value="";
+if(messageEl.value.trim()===message) messageEl.value="";
 }).catch(function(){
 setContactStatus("Failed to send. Please try again.");
 }).finally(function(){
