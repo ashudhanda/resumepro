@@ -525,6 +525,14 @@ that survives the mode. */
 .skill-tag{
 border:1px solid ButtonText;
 }
+/* Buttons and the hero/skip links are borderless with a coloured
+background on screen; forced-colors strips that background, leaving
+bare text with no visible control edge. */
+button,
+.btn,
+.skip-link{
+border:1px solid ButtonText;
+}
 .input-error{
 outline:2px solid MarkText;
 outline-offset:1px;
