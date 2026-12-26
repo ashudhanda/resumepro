@@ -363,8 +363,20 @@ split a skill tag across pages. */
 break-after:avoid;
 }
 
+/* Same for the name/role/contact block at the top — it must not be
+split from the summary that follows it across a page break. */
+.preview-box h2,
+.preview-box h3,
+#resume-contact{
+break-after:avoid;
+}
+
 .skill-tag{
 break-inside:avoid;
+/* Browsers drop backgrounds when printing unless told otherwise;
+the pill tint is part of how the skills read on paper. */
+print-color-adjust:exact;
+-webkit-print-color-adjust:exact;
 }
 }
 
