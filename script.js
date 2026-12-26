@@ -443,6 +443,18 @@ btn.disabled=false;
 });
 }
 
+// Leaving mid-send and coming back via the back/forward cache can
+// restore the page with the button still disabled and the send
+// promise frozen — the form would look permanently stuck. On a
+// bfcache restore, hand the button back; if the original send does
+// settle afterwards, its handler still reports the real outcome.
+window.addEventListener("pageshow",function(e){
+if(e.persisted&&contactBtn&&contactBtn.disabled){
+contactBtn.disabled=false;
+setContactStatus("Sending was interrupted. Please check and send again if needed.");
+}
+});
+
 // The footer year is written as 2026 in the markup (the no-JS
 // fallback); keep it current so the copyright line never goes stale
 // in January.
