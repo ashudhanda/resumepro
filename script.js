@@ -57,7 +57,8 @@ const caret=phoneInput.selectionStart;
 const digitsBeforeCaret=caret==null?null:phoneInput.value.slice(0,caret).replace(/\D/g,"").length;
 // Pasted numbers often carry the country code ("+91 98765 43210",
 // "0091 98765 43210") or a trunk zero ("09876543210") — sometimes
-// both ("091 98765 43210", "0091 09876543210"). Strip those prefixes
+// both ("091 98765 43210", "+91 098765 43210", "0091 09876543210").
+// Strip those prefixes
 // before keeping the 10 digits the validator expects, instead of
 // chopping the first 10 digits off the real number. The length
 // checks matter: a genuine 10-digit number may itself start with
@@ -65,6 +66,7 @@ const digitsBeforeCaret=caret==null?null:phoneInput.value.slice(0,caret).replace
 // prove it is a prefix.
 let digits=phoneInput.value.replace(/\D/g,"");
 if(digits.length>10&&digits.startsWith("0091")) digits=digits.slice(4);
+if(digits.length===13&&digits.startsWith("910")) digits=digits.slice(3);
 if(digits.length===13&&digits.startsWith("091")) digits=digits.slice(1);
 if(digits.length===12&&digits.startsWith("91")) digits=digits.slice(2);
 if(digits.length===11&&digits.startsWith("0")) digits=digits.slice(1);
