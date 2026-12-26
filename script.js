@@ -356,7 +356,9 @@ updateResume();
 // after the person instead of saving every resume as "ResumePro".
 // Strip characters that are illegal in file names, and restore the
 // page title once printing finishes (or is cancelled).
-const fileTitle=name.replace(/[\\/:*?"<>|]/g,"").trim();
+// Trailing dots/spaces go too: Windows silently strips them from
+// file names, so "Ashu... — Resume" would not save under that name.
+const fileTitle=name.replace(/[\\/:*?"<>|]/g,"").replace(/[\s.]+$/,"").trim();
 document.title=(fileTitle||"Resume")+" \u2014 Resume";
 window.addEventListener("afterprint",function(){
 document.title="ResumePro \u2014 Free Resume Builder";
