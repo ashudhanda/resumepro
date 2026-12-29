@@ -378,8 +378,10 @@ updateResume();
 // page title once printing finishes (or is cancelled).
 // Trailing dots/spaces go too: Windows silently strips them from
 // file names, so "Ashu... — Resume" would not save under that name.
-const fileTitle=name.replace(/[\\/:*?"<>|]/g,"").replace(/[\s.]+$/,"").trim();
-document.title=(fileTitle||"Resume")+" \u2014 Resume";
+// Leading dots would make the saved PDF a hidden file on Linux, and
+// a name that is all punctuation leaves nothing to title it with.
+const fileTitle=name.replace(/[\\/:*?"<>|]/g,"").replace(/^[\s.]+/,"").replace(/[\s.]+$/,"").trim();
+document.title=fileTitle?fileTitle+" \u2014 Resume":"Resume";
 window.addEventListener("afterprint",function(){
 document.title="ResumePro \u2014 Free Resume Builder";
 },{once:true});
