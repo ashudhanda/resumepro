@@ -389,6 +389,9 @@ if(contactBtn){
 contactBtn.addEventListener("click",function(){
 const btn=contactBtn;
 if(btn.disabled) return;
+// A status line from the last send must not sit above this attempt's
+// validation errors reading as if it describes them.
+setContactStatus("");
 
 firstInvalidField=null;
 let valid=true;
@@ -435,7 +438,11 @@ message: message,
 });
 }),
 new Promise(function(_,reject){
-timer=setTimeout(function(){reject(new Error("EmailJS send timed out"));},15000);
+timer=setTimeout(function(){
+const err=new Error("EmailJS send timed out");
+err.timedOut=true;
+reject(err);
+},15000);
 })
 ]);
 sendWithTimeout.then(function(){
@@ -446,8 +453,15 @@ setContactStatus("Message sent successfully!");
 if(nameEl.value.trim()===name) nameEl.value="";
 if(emailEl.value.trim()===email) emailEl.value="";
 if(messageEl.value.trim()===message) messageEl.value="";
-}).catch(function(){
+}).catch(function(err){
+// A timeout is not proof the message failed — EmailJS may still
+// deliver it, so say that instead of inviting an immediate resend
+// that would send the same message twice.
+if(err&&err.timedOut){
+setContactStatus("Sending is taking longer than usual. Your message may still go through, so please wait a bit before sending again.");
+}else{
 setContactStatus("Failed to send. Please try again.");
+}
 }).finally(function(){
 // The send settled, so the timeout must not fire later.
 clearTimeout(timer);
