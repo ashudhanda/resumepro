@@ -131,6 +131,7 @@ const skillBox=preview.skills;
 skillBox.innerHTML="";
 
 if(skills.trim()==""){
+skillBox.removeAttribute("role");
 skillBox.textContent="Your skills here.";
 }
 else{
@@ -147,12 +148,18 @@ return true;
 });
 
 if(list.length===0){
+skillBox.removeAttribute("role");
 skillBox.textContent="Your skills here.";
 }
 else{
+// The tags are bare spans with no separator text between them, so a
+// screen reader can run them together ("HTMLCSS"). List semantics
+// make each skill its own item instead.
+skillBox.setAttribute("role","list");
 list.forEach(skill=>{
 const span=document.createElement("span");
 span.className="skill-tag";
+span.setAttribute("role","listitem");
 span.textContent=skill;
 skillBox.appendChild(span);
 });
