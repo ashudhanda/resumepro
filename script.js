@@ -42,13 +42,16 @@ const inputs = document.querySelectorAll(".form-box input,.form-box textarea");
 
 inputs.forEach(input=>{
 input.addEventListener("input",updateResume);
+// Autofill and some restore paths fire "change" without "input" —
+// the preview must follow those too, not just keystrokes.
+input.addEventListener("change",updateResume);
 });
 
 // Keep the phone field digits-only so pasted text can't leave it in a
 // state the 10-digit check will always reject.
 const phoneInput=fields.phone;
 if(phoneInput){
-phoneInput.addEventListener("input",function(){
+function cleanPhone(){
 // Rewriting the value below would throw the caret to the end of the
 // field, so remember how many digits sit before it and put it back
 // after the same digit once the value is cleaned — editing a digit
@@ -82,7 +85,12 @@ try{phoneInput.setSelectionRange(pos,pos);}catch(e){}
 // leaving the stale text there until the next keystroke.
 updateResume();
 }
-});
+}
+// "change" as well as "input": an autofilled "+91 ..." number can
+// arrive with only a change event, and it needs the same cleanup
+// before validation sees it.
+phoneInput.addEventListener("input",cleanPhone);
+phoneInput.addEventListener("change",cleanPhone);
 }
 
 function updateResume(){
@@ -213,10 +221,12 @@ if(el) el.textContent=message;
 ["c-name","c-email","c-message"].forEach(function(id){
 const el=document.getElementById(id);
 if(!el) return;
-el.addEventListener("input",function(){
+function clearStatus(){
 const status=document.getElementById("contact-status");
 if(status&&status.textContent!=="") status.textContent="";
-});
+}
+el.addEventListener("input",clearStatus);
+el.addEventListener("change",clearStatus);
 });
 
 function isValidEmail(value){
@@ -284,12 +294,15 @@ skills:["err-skills",v=>v.split(",").some(skill=>skill.trim()!=="")],
 Object.entries(fieldChecks).forEach(([inputId,[errorId,check]])=>{
 const el=document.getElementById(inputId);
 if(!el) return;
-el.addEventListener("input",function(){
+function recheck(){
 if(el.getAttribute("aria-invalid")==="true"&&check(el.value)){
 hideError(errorId);
 markNormal(inputId);
 }
-});
+}
+el.addEventListener("input",recheck);
+// Autofill can fix a flagged field with only a change event.
+el.addEventListener("change",recheck);
 });
 
 // The builder and contact sections have no <form>, so Enter in a field
