@@ -26,7 +26,7 @@ Every field in the builder is required. On Download PDF the form checks:
 - **Name, role, location, about me, education, experience, skills** — must not be empty
 - **Email** — must look like `name@example.com`: at most 64 characters before the `@` (254 overall) using only letters, digits and the usual punctuation (no brackets, commas or quotes), domain parts of at most 63 characters made of letters/digits with hyphens only in the middle, and an ending of at least two letters
 - **Phone** — exactly 10 digits; the field only accepts digits, so pasted text is cleaned up automatically (pasting "+91 98765 43210", "+91 098765 43210", "0091 98765 43210", "09876543210" or "091 98765 43210" keeps just the 10-digit number, and cleaning the field up never throws the caret to the end while you edit a digit in the middle)
-- **Skills** — comma-separated; the same skill typed twice (even with different capitalisation or spacing) shows up once in the preview; a field with only commas counts as empty
+- **Skills** — comma-separated (semicolons work too); the same skill typed twice (even with different capitalisation, spacing, or accented letters typed in a different Unicode form) shows up once in the preview; a field with only separators counts as empty
 
 Errors appear under the field, the field gets a red border and `aria-invalid="true"` (removed once it passes), and focus moves to the first field that failed. As you edit a flagged field, its error clears the moment the new value passes — you do not have to submit again to see it go, and fields are never flagged before the first submit attempt. The contact form checks name, a valid email, and a non-empty message the same way.
 
