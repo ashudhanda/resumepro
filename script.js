@@ -140,9 +140,12 @@ else{
 // "HTML" and "html" are the same skill — dedupe case-insensitively
 // but keep the spelling the user typed first. Runs of inner spaces
 // are collapsed first, so "Machine  Learning" and "Machine Learning"
-// dedupe to one tag instead of showing twice.
+// dedupe to one tag instead of showing twice. NFC normalisation
+// does the same for accented names typed two ways ("Café" as one
+// code point vs e + combining accent), which look identical on
+// screen but compare as different strings.
 const seenSkills=new Set();
-const list=skills.split(/[,;]/).map(skill=>skill.trim().replace(/\s+/g," ")).filter(skill=>skill!=="").filter(skill=>{
+const list=skills.split(/[,;]/).map(skill=>skill.trim().replace(/\s+/g," ").normalize("NFC")).filter(skill=>skill!=="").filter(skill=>{
 const key=skill.toLowerCase();
 if(seenSkills.has(key)) return false;
 seenSkills.add(key);
