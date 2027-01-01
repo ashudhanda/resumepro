@@ -135,12 +135,14 @@ skillBox.removeAttribute("role");
 skillBox.textContent="Your skills here.";
 }
 else{
+// Semicolons separate skills too — plenty of people type
+// "HTML; CSS" out of habit, and it should not become one tag.
 // "HTML" and "html" are the same skill — dedupe case-insensitively
 // but keep the spelling the user typed first. Runs of inner spaces
 // are collapsed first, so "Machine  Learning" and "Machine Learning"
 // dedupe to one tag instead of showing twice.
 const seenSkills=new Set();
-const list=skills.split(",").map(skill=>skill.trim().replace(/\s+/g," ")).filter(skill=>skill!=="").filter(skill=>{
+const list=skills.split(/[,;]/).map(skill=>skill.trim().replace(/\s+/g," ")).filter(skill=>skill!=="").filter(skill=>{
 const key=skill.toLowerCase();
 if(seenSkills.has(key)) return false;
 seenSkills.add(key);
@@ -293,7 +295,7 @@ location:["err-location",v=>v.trim()!==""],
 aboutme:["err-aboutme",v=>v.trim()!==""],
 edu:["err-edu",v=>v.trim()!==""],
 exp:["err-exp",v=>v.trim()!==""],
-skills:["err-skills",v=>v.split(",").some(skill=>skill.trim()!=="")],
+skills:["err-skills",v=>v.split(/[,;]/).some(skill=>skill.trim()!=="")],
 "c-name":["err-c-name",v=>v.trim()!==""],
 "c-email":["err-c-email",v=>isValidEmail(v.trim())],
 "c-message":["err-c-msg",v=>v.trim()!==""]
@@ -364,7 +366,7 @@ valid=validateField(location!=="","err-location","location")&&valid;
 valid=validateField(about!=="","err-aboutme","aboutme")&&valid;
 valid=validateField(edu!=="","err-edu","edu")&&valid;
 valid=validateField(exp!=="","err-exp","exp")&&valid;
-const hasSkill=skills.split(",").some(skill=>skill.trim()!=="");
+const hasSkill=skills.split(/[,;]/).some(skill=>skill.trim()!=="");
 valid=validateField(hasSkill,"err-skills","skills")&&valid;
 
 if(valid){
